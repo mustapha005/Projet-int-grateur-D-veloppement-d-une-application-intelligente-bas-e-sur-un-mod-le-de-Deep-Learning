@@ -1,0 +1,3 @@
+modele,variante,selectionne,val_accuracy,val_macro_f1,test_accuracy,test_macro_f1,test_rappel_defaut_critique
+CNN,depuis zéro,False,0.515,0.4649843137901289,0.4088669950738916,0.3396306670816474,0.28205128205128205
+MobileNetV2,tête gelée,True,0.75,0.5988506977906272,0.6354679802955665,0.4737350097514419,0.48717948717948717

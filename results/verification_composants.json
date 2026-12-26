@@ -1,0 +1,31 @@
+{
+  "verifications": [
+    "Chargement du modèle, prétraitement, probabilités, Grad-CAM : OK (2 images)",
+    "Fichier vide, corrompu, >10 Mo : rejetés par le prétraitement",
+    "SQLite : insertion, lecture, retour et CSV OK"
+  ],
+  "predictions": [
+    {
+      "fichier": "exemple_1.jpg",
+      "classe": "normal",
+      "confiance": 0.4130394458770752,
+      "temps_inference_gradcam_ms": 1850.99,
+      "probabilites": {
+        "normal": 0.4130394458770752,
+        "defaut_superficiel": 0.2053339034318924,
+        "defaut_critique": 0.381626695394516
+      }
+    },
+    {
+      "fichier": "exemple_2.jpg",
+      "classe": "defaut_critique",
+      "confiance": 0.6109521389007568,
+      "temps_inference_gradcam_ms": 1115.17,
+      "probabilites": {
+        "normal": 0.34197551012039185,
+        "defaut_superficiel": 0.04707232117652893,
+        "defaut_critique": 0.6109521389007568
+      }
+    }
+  ]
+}

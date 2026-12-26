@@ -1,0 +1,7 @@
+# Preserve the exact bytes of model and presentation artifacts.
+*.pdf binary
+*.pptx binary
+*.keras binary
+*.png binary
+*.jpg binary
+*.jpeg binary

@@ -1,0 +1,14 @@
+# Jeu de donnees externe (ne pas le livrer)
+data/
+*.zip
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+# Modèles intermédiaires et données d'exécution
+results/checkpoints/
+results/predictions.sqlite3
+results/entrainement.log
+
+.build/
+results/tmp*/

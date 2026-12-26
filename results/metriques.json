@@ -1,0 +1,176 @@
+{
+  "CNN": {
+    "validation": {
+      "accuracy": 0.515,
+      "macro_f1": 0.4649843137901289,
+      "rappel_defaut_critique": 0.6153846153846154,
+      "par_classe": {
+        "normal": {
+          "precision": 0.9166666666666666,
+          "recall": 0.4647887323943662,
+          "f1-score": 0.616822429906542,
+          "support": 142.0
+        },
+        "defaut_superficiel": {
+          "precision": 0.20967741935483872,
+          "recall": 0.6842105263157895,
+          "f1-score": 0.32098765432098764,
+          "support": 19.0
+        },
+        "defaut_critique": {
+          "precision": 0.36363636363636365,
+          "recall": 0.6153846153846154,
+          "f1-score": 0.45714285714285713,
+          "support": 39.0
+        }
+      },
+      "matrice_confusion": [
+        [
+          66,
+          39,
+          37
+        ],
+        [
+          1,
+          13,
+          5
+        ],
+        [
+          5,
+          10,
+          24
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.4088669950738916,
+      "macro_f1": 0.3396306670816474,
+      "rappel_defaut_critique": 0.28205128205128205,
+      "par_classe": {
+        "normal": {
+          "precision": 0.8493150684931506,
+          "recall": 0.43356643356643354,
+          "f1-score": 0.5740740740740741,
+          "support": 143.0
+        },
+        "defaut_superficiel": {
+          "precision": 0.15625,
+          "recall": 0.47619047619047616,
+          "f1-score": 0.23529411764705882,
+          "support": 21.0
+        },
+        "defaut_critique": {
+          "precision": 0.16666666666666666,
+          "recall": 0.28205128205128205,
+          "f1-score": 0.20952380952380953,
+          "support": 39.0
+        }
+      },
+      "matrice_confusion": [
+        [
+          62,
+          33,
+          48
+        ],
+        [
+          4,
+          10,
+          7
+        ],
+        [
+          7,
+          21,
+          11
+        ]
+      ]
+    },
+    "variante": "depuis zéro"
+  },
+  "MobileNetV2": {
+    "validation": {
+      "accuracy": 0.75,
+      "macro_f1": 0.5988506977906272,
+      "rappel_defaut_critique": 0.717948717948718,
+      "par_classe": {
+        "normal": {
+          "precision": 0.8297872340425532,
+          "recall": 0.823943661971831,
+          "f1-score": 0.8268551236749117,
+          "support": 142.0
+        },
+        "defaut_superficiel": {
+          "precision": 0.35714285714285715,
+          "recall": 0.2631578947368421,
+          "f1-score": 0.30303030303030304,
+          "support": 19.0
+        },
+        "defaut_critique": {
+          "precision": 0.6222222222222222,
+          "recall": 0.717948717948718,
+          "f1-score": 0.6666666666666666,
+          "support": 39.0
+        }
+      },
+      "matrice_confusion": [
+        [
+          117,
+          8,
+          17
+        ],
+        [
+          14,
+          5,
+          0
+        ],
+        [
+          10,
+          1,
+          28
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.6354679802955665,
+      "macro_f1": 0.4737350097514419,
+      "rappel_defaut_critique": 0.48717948717948717,
+      "par_classe": {
+        "normal": {
+          "precision": 0.7910447761194029,
+          "recall": 0.7412587412587412,
+          "f1-score": 0.7653429602888087,
+          "support": 143.0
+        },
+        "defaut_superficiel": {
+          "precision": 0.5,
+          "recall": 0.19047619047619047,
+          "f1-score": 0.27586206896551724,
+          "support": 21.0
+        },
+        "defaut_critique": {
+          "precision": 0.3114754098360656,
+          "recall": 0.48717948717948717,
+          "f1-score": 0.38,
+          "support": 39.0
+        }
+      },
+      "matrice_confusion": [
+        [
+          106,
+          2,
+          35
+        ],
+        [
+          10,
+          4,
+          7
+        ],
+        [
+          18,
+          2,
+          19
+        ]
+      ]
+    },
+    "variante": "tête gelée"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "accueil": "OK",
+  "prediction": "OK",
+  "resultats": "OK - message API indisponible",
+  "informations": "OK - message API indisponible",
+  "limite": "AppTest sans serveur API : le parcours HTTP réel reste à tester."
+}

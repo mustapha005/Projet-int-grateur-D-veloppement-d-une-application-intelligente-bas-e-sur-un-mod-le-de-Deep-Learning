@@ -1,0 +1,80 @@
+{
+  "source_archive": "archive.zip",
+  "sha256_archive": "e2dd542a07bf881d5a642f862502c25a4ea039c05e151b825a89a688b006023f",
+  "images_jpg_valides": 1344,
+  "masques_png_exclus": 1344,
+  "images_invalides": [],
+  "images_sans_masque": 0,
+  "effectifs_origine": {
+    "Blowhole": 115,
+    "Break": 85,
+    "Crack": 57,
+    "Fray": 32,
+    "Free": 952,
+    "Uneven": 103
+  },
+  "effectifs_projet": {
+    "defaut_critique": 257,
+    "defaut_superficiel": 135,
+    "normal": 952
+  },
+  "experiences": {
+    "exp1": 221,
+    "exp2": 223,
+    "exp3": 223,
+    "exp4": 224,
+    "exp5": 225,
+    "exp6": 225,
+    "exp0": 3
+  },
+  "dimensions": {
+    "largeur_min": 103,
+    "largeur_max": 632,
+    "hauteur_min": 222,
+    "hauteur_max": 403
+  },
+  "groupes_noms_repetes": 0,
+  "groupes_octets_identiques": 0,
+  "groupes_pixels_identiques": 0,
+  "groupes_temporels": 178,
+  "fusions_visuelles_intergroupes": 1,
+  "groupes_finaux": 177,
+  "taille_max_groupe": 24,
+  "groupes_classes_mixtes": 21,
+  "split_provisoire": {
+    "train": {
+      "total": 941,
+      "classes": {
+        "normal": 667,
+        "defaut_superficiel": 95,
+        "defaut_critique": 179
+      },
+      "groupes": 127
+    },
+    "validation": {
+      "total": 200,
+      "classes": {
+        "normal": 142,
+        "defaut_superficiel": 19,
+        "defaut_critique": 39
+      },
+      "groupes": 28
+    },
+    "test": {
+      "total": 203,
+      "classes": {
+        "normal": 143,
+        "defaut_superficiel": 21,
+        "defaut_critique": 39
+      },
+      "groupes": 22
+    }
+  },
+  "seed": 42,
+  "class_weights_train": {
+    "normal": 0.470265,
+    "defaut_superficiel": 3.301754,
+    "defaut_critique": 1.752328
+  },
+  "limite": "Groupes de pièces estimés par proximité numérique des séries et similarité visuelle ; identité physique non documentée."
+}

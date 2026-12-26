@@ -1,0 +1,92 @@
+{
+  "framework": "TensorFlow / Keras",
+  "tensorflow_version": "2.21.0",
+  "architecture": "MobileNetV2",
+  "variante": "tête gelée",
+  "classes": [
+    "normal",
+    "defaut_superficiel",
+    "defaut_critique"
+  ],
+  "taille_entree": [
+    160,
+    160,
+    3
+  ],
+  "normalisation": "RGB, orientation EXIF, bilinéaire 160x160, division par 255 ; MobileNetV2 convertit ensuite vers [-1,1] dans le modèle.",
+  "selection": "macro-F1 sur la validation uniquement",
+  "seed": 42,
+  "metriques": {
+    "accuracy": 0.6354679802955665,
+    "macro_f1": 0.4737350097514419,
+    "rappel_defaut_critique": 0.48717948717948717,
+    "par_classe": {
+      "normal": {
+        "precision": 0.7910447761194029,
+        "recall": 0.7412587412587412,
+        "f1-score": 0.7653429602888087,
+        "support": 143.0
+      },
+      "defaut_superficiel": {
+        "precision": 0.5,
+        "recall": 0.19047619047619047,
+        "f1-score": 0.27586206896551724,
+        "support": 21.0
+      },
+      "defaut_critique": {
+        "precision": 0.3114754098360656,
+        "recall": 0.48717948717948717,
+        "f1-score": 0.38,
+        "support": 39.0
+      }
+    },
+    "matrice_confusion": [
+      [
+        106,
+        2,
+        35
+      ],
+      [
+        10,
+        4,
+        7
+      ],
+      [
+        18,
+        2,
+        19
+      ]
+    ]
+  },
+  "comparaison": [
+    {
+      "modele": "CNN",
+      "variante": "depuis zéro",
+      "selectionne": false,
+      "val_accuracy": 0.515,
+      "val_macro_f1": 0.4649843137901289,
+      "test_accuracy": 0.4088669950738916,
+      "test_macro_f1": 0.3396306670816474,
+      "test_rappel_defaut_critique": 0.28205128205128205
+    },
+    {
+      "modele": "MobileNetV2",
+      "variante": "tête gelée",
+      "selectionne": true,
+      "val_accuracy": 0.75,
+      "val_macro_f1": 0.5988506977906272,
+      "test_accuracy": 0.6354679802955665,
+      "test_macro_f1": 0.4737350097514419,
+      "test_rappel_defaut_critique": 0.48717948717948717
+    }
+  ],
+  "verification_rechargement": true,
+  "ecart_max_rechargement": 0.0,
+  "limites": [
+    "Prototype pédagogique sur les pièces Magnetic Tile uniquement.",
+    "Regroupement de gravité hypothétique et non normatif.",
+    "Groupes d'acquisition estimés ; identité physique non documentée.",
+    "Confiance softmax non calibrée, ne remplace pas le contrôle qualité.",
+    "Déséquilibre et petit nombre de groupes, particulièrement pour les défauts."
+  ]
+}
