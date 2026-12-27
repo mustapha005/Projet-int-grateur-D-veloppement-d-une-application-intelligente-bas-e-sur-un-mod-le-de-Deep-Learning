@@ -66,6 +66,8 @@ La première analyse ou consultation des informations peut attendre le chargemen
 
 Si vous utilisez Streamlit Community Cloud, choisissez la branche `main`, le fichier `interface/main.py` et Python 3.12. Le `requirements.txt` à la racine installe les dépendances de l'inférence, dont TensorFlow CPU sur Linux. Il n'est pas nécessaire de déployer une deuxième application : Uvicorn écoute sur `127.0.0.1` et choisit un port libre dans le même environnement, mais dans un processus séparé (8000 reste le port du lancement manuel). Après un commit modifiant les dépendances, attendre la reconstruction de l'application ; en cas d'échec, consulter les logs de l'application. La mémoire et l'historique SQLite d'un hébergement temporaire ne sont pas garantis d'être conservés après redémarrage. Ne pas l'utiliser pour des images industrielles confidentielles.
 
+Vérification du 27/12/2026 : les 9 tests de l'API et les 6 tests du gestionnaire de démarrage ont réussi. Le lancement automatique a été vérifié en HTTP réel sur un port libre, y compris l'inférence (exemple_2.jpg : défaut critique, confiance 61,10 %), les routes de modèle, l'historique, le CSV et le retour utilisateur. Les quatre pages Streamlit ont été exécutées avec AppTest et le serveur lancé automatiquement : les pages Résultats et Informations sur le modèle répondent sans erreur. Le redéploiement sur Streamlit Community Cloud reste à vérifier après publication du commit.
+
 ## Dataset et reproductibilité
 
 Source officielle : https://github.com/abin24/Magnetic-tile-defect-datasets.  

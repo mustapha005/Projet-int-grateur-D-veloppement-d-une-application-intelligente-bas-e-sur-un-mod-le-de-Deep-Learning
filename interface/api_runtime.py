@@ -93,8 +93,13 @@ class ApiRuntime:
                 # Un Python de venv Windows peut lancer un processus fils : fermer l'arbre
                 # du serveur que nous avons démarré, sans toucher aux autres serveurs.
                 if os.name == "nt":
-                    subprocess.run(["taskkill", "/PID", str(processus.pid), "/T", "/F"],
-                                   capture_output=True, timeout=5, check=False)
+                    try:
+                        # Pas de PIPE : aucun thread de lecture lors de l'arrêt de Python.
+                        subprocess.run(["taskkill", "/PID", str(processus.pid), "/T", "/F"],
+                                       stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                       stderr=subprocess.DEVNULL, timeout=5, check=False)
+                    except (OSError, RuntimeError, subprocess.TimeoutExpired):
+                        pass
                 processus.terminate()
                 processus.wait(timeout=5)
             except subprocess.TimeoutExpired:
