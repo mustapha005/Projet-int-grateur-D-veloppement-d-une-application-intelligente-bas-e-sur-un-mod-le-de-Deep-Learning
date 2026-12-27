@@ -1,5 +1,6 @@
 """API REST du prototype TileInspect, avec chargement unique du modèle."""
 import json
+import logging
 import os
 import time
 from contextlib import asynccontextmanager
@@ -35,6 +36,7 @@ def create_app(model_dir=None, database=None):
             app.state.model=keras.models.load_model(model_dir/"best_model.keras",compile=False)
             app.state.grad_model=construire_gradcam(app.state.model)
         except Exception as exc:
+            logging.getLogger("uvicorn.error").exception("Échec du chargement du modèle TileInspect")
             app.state.erreur=str(exc)
             app.state.model=None
             app.state.grad_model=None

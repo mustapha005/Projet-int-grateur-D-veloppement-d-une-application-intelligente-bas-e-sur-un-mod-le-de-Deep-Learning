@@ -56,6 +56,16 @@ Ouvrir deux terminaux à la racine du projet, avec le même environnement activ�
 
 Choisir un fichier dans samples/, lancer la prédiction, consulter Grad-CAM, l'historique, le téléchargement CSV, puis donner un retour correct/incorrect.
 
+### Démarrage automatique dans Streamlit
+
+Si le serveur local n'est pas déjà disponible, Streamlit peut maintenant lancer Uvicorn dans un processus séparé lors du premier appel HTTP. Le modèle est toujours chargé uniquement dans FastAPI. Pour lancer l'application avec une seule commande, après installation des dépendances :
+
+    python -m streamlit run interface/main.py
+
+La première analyse ou consultation des informations peut attendre le chargement du modèle (jusqu'à 90 secondes). `TILE_AUTO_START_API=0` désactive ce démarrage ; `TILE_API_URL` permet de définir l'adresse d'une API déjà hébergée. Dans ce dernier cas, aucun serveur local n'est démarré.
+
+Si vous utilisez Streamlit Community Cloud, choisissez la branche `main`, le fichier `interface/main.py` et Python 3.12. Le `requirements.txt` à la racine installe les dépendances de l'inférence, dont TensorFlow CPU sur Linux. Il n'est pas nécessaire de déployer une deuxième application : Uvicorn écoute sur `127.0.0.1` et choisit un port libre dans le même environnement, mais dans un processus séparé (8000 reste le port du lancement manuel). Après un commit modifiant les dépendances, attendre la reconstruction de l'application ; en cas d'échec, consulter les logs de l'application. La mémoire et l'historique SQLite d'un hébergement temporaire ne sont pas garantis d'être conservés après redémarrage. Ne pas l'utiliser pour des images industrielles confidentielles.
+
 ## Dataset et reproductibilité
 
 Source officielle : https://github.com/abin24/Magnetic-tile-defect-datasets.  
@@ -108,6 +118,22 @@ Prototype pédagogique exclusivement. Le dataset est réduit et déséquilibré,
 
 L'entraînement complet des deux modèles, l'évaluation et le rechargement du gagnant ont été exécutés. Les fichiers results/verification_composants.json et results/verification_interface.json présentent les vérifications locales réelles : deux inférences Grad-CAM, rejets d'images invalides, SQLite, CSV, retour utilisateur et quatre pages Streamlit via AppTest. Le notebook fournit les étapes reproductibles et les scripts exécutés ; il n’est pas présenté comme un notebook déjà exécuté intégralement.
 
-L'installation propre et les tests d'intégration HTTP restent à réaliser sur une machine autorisant le téléchargement des dépendances. La tentative locale a échoué suite au réseau restreint et à une incompatibilité entre FastAPI 0.115.14 et Starlette 1.10.0 préinstallée (Router.__init__() got an unexpected keyword argument 'on_startup'). Le fichier requirements fixe Starlette 0.46.2 pour cette version de FastAPI, mais cette combinaison n'a pas pu être installée ici.
+L'installation et les tests d'intégration HTTP ont été réalisés le 26/12/2026 sur Windows 11 x64, Python 3.12.0. L'incompatibilité signalée précédemment venait d'un environnement virtuel créé avec `--system-site-packages`, qui héritait de Starlette 1.10.0 installée globalement. Installer la version fixée dans l'environnement du projet résout le problème, la copie locale ayant priorité :
 
-Une fois l'installation terminée, lancer pytest, ouvrir /docs puis tester les quatre écrans et les fonctions complémentaires. Prendre de vraies captures de la démonstration, à ajouter au rapport. Aucune capture d'écran du parcours HTTP complet n'a été fabriquée.
+    python -m pip install -r backend/requirements.txt
+
+Si l'erreur `Router.__init__() got an unexpected keyword argument 'on_startup'` apparaît malgré tout, vérifier la version réellement chargée :
+
+    python -c "import starlette; print(starlette.__version__, starlette.__file__)"
+
+Elle doit afficher 0.46.2 et un chemin situé dans .venv. Sinon, recréer l'environnement sans `--system-site-packages`.
+
+Résultats obtenus le 26/12/2026 :
+
+- `python -m pytest` : 9 tests réussis, dont la vraie inférence, le Grad-CAM, SQLite, le CSV et les quatre codes d'erreur.
+- API démarrée sur 127.0.0.1:8000, modèle chargé (`/health` renvoie `etat: ok`) ; `/docs`, `/model-info`, `/predict`, `/history`, `/history.csv` et `/feedback/{id}` vérifiés en HTTP réel.
+- Rejets confirmés en HTTP : image corrompue 400, fichier vide 400, extension non supportée 415, dépassement de 10 Mo 413, identifiant de retour inconnu 404.
+- Interface démarrée sur 127.0.0.1:8501, les quatre pages rendues sans erreur, parcours complet exécuté dans un navigateur : dépôt d'une image, prédiction, Grad-CAM affiché, retour utilisateur enregistré, historique et export CSV.
+- Les probabilités renvoyées par l'API sont identiques à celles du modèle appelé directement (exemple_1 normal 0,4130 ; exemple_2 defaut_critique 0,6110).
+
+Les captures de la démonstration restent à prendre par l'équipe pour le rapport.
