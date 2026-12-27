@@ -68,6 +68,8 @@ Si vous utilisez Streamlit Community Cloud, choisissez la branche `main`, le fic
 
 Vérification du 27/12/2026 : les 9 tests de l'API et les 6 tests du gestionnaire de démarrage ont réussi. Le lancement automatique a été vérifié en HTTP réel sur un port libre, y compris l'inférence (exemple_2.jpg : défaut critique, confiance 61,10 %), les routes de modèle, l'historique, le CSV et le retour utilisateur. Les quatre pages Streamlit ont été exécutées avec AppTest et le serveur lancé automatiquement : les pages Résultats et Informations sur le modèle répondent sans erreur. Le redéploiement sur Streamlit Community Cloud reste à vérifier après publication du commit.
 
+**Compatibilité Python 3.14 sur Streamlit Cloud :** si l'application a déjà été créée avec Python 3.14, le `requirements.txt` à la racine sélectionne TensorFlow 2.22.1 (version CPU sur Linux x86-64), qui publie des roues CPython 3.14. Pour Python 3.12/3.13, TensorFlow 2.21.0 est conservé. Les poids Keras et les métriques calculées lors de l'entraînement restent inchangés ; l'inférence sur Python 3.14 doit être vérifiée après le redéploiement. La configuration Python 3.12 reste recommandée pour reproduire exactement l'environnement d'entraînement.
+
 ## Dataset et reproductibilité
 
 Source officielle : https://github.com/abin24/Magnetic-tile-defect-datasets.  
