@@ -27,6 +27,9 @@ TileInspect aide à contrôler des tuiles magnétiques à partir d'une photo. L'
 
 ## Démo
 
+<p align="center"><a href="https://projet-int-grateur-git-bstrwaspk35zlkb9sauvye.streamlit.app/"><img src="docs/menu/application.svg" alt="Ouvrir l'application en ligne"></a></p>
+<p align="center"><sub>Application en ligne. Si elle est en veille, le premier affichage prend plus de temps.</sub></p>
+
 <p align="center"><a href="docs/video/demo.mp4"><img src="docs/video/apercu.webp" alt="Aperçu animé : dépôt d'une photo, analyse, carte Grad-CAM, fichier refusé et historique" width="90%"></a></p>
 <p align="center"><sub>Extraits de la démonstration. Cliquez sur l'image pour ouvrir la vidéo complète, avec le son (2 min 30).</sub></p>
 
