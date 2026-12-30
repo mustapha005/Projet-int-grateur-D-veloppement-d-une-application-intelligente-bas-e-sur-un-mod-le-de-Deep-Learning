@@ -172,5 +172,92 @@
       ]
     },
     "variante": "tête gelée"
+  },
+  "MobileNetV2 + LoRA": {
+    "validation": {
+      "accuracy": 0.88,
+      "macro_f1": 0.833525409031377,
+      "rappel_defaut_critique": 0.7948717948717948,
+      "par_classe": {
+        "normal": {
+          "precision": 0.9214285714285714,
+          "recall": 0.9084507042253521,
+          "f1-score": 0.9148936170212766,
+          "support": 142.0
+        },
+        "defaut_superficiel": {
+          "precision": 0.7272727272727273,
+          "recall": 0.8421052631578947,
+          "f1-score": 0.7804878048780488,
+          "support": 19.0
+        },
+        "defaut_critique": {
+          "precision": 0.8157894736842105,
+          "recall": 0.7948717948717948,
+          "f1-score": 0.8051948051948052,
+          "support": 39.0
+        }
+      },
+      "matrice_confusion": [
+        [
+          129,
+          6,
+          7
+        ],
+        [
+          3,
+          16,
+          0
+        ],
+        [
+          8,
+          0,
+          31
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.7931034482758621,
+      "macro_f1": 0.6611545756282599,
+      "rappel_defaut_critique": 0.5897435897435898,
+      "par_classe": {
+        "normal": {
+          "precision": 0.8136645962732919,
+          "recall": 0.916083916083916,
+          "f1-score": 0.8618421052631579,
+          "support": 143.0
+        },
+        "defaut_superficiel": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.5,
+          "support": 21.0
+        },
+        "defaut_critique": {
+          "precision": 0.6571428571428571,
+          "recall": 0.5897435897435898,
+          "f1-score": 0.6216216216216216,
+          "support": 39.0
+        }
+      },
+      "matrice_confusion": [
+        [
+          131,
+          0,
+          12
+        ],
+        [
+          14,
+          7,
+          0
+        ],
+        [
+          16,
+          0,
+          23
+        ]
+      ]
+    },
+    "variante": "LoRA rang 16"
   }
 }

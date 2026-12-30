@@ -72,7 +72,7 @@ def create_app(model_dir=None, database=None):
         if Path(file.filename).suffix.lower() not in {".jpg",".jpeg",".png",".webp",".bmp"}:
             raise HTTPException(415,"Format non supporté. Choisissez JPEG, PNG, WEBP ou BMP.")
         try:
-            image=charger_image(raw)
+            image=charger_image(raw,app.state.model.input_shape[1:3])
         except ImageInvalide as exc:
             raise HTTPException(415 if "Format" in str(exc) else 400,str(exc)) from exc
         probs,cam=prediction_gradcam(app.state.grad_model,image)

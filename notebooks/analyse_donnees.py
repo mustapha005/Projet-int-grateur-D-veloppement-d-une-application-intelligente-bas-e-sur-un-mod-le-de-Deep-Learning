@@ -76,10 +76,13 @@ def analyser(archive):
             except Exception as error:
                 invalides.append({"fichier": str(p), "erreur": str(error)})
                 continue
-            # On extrait les JPG seulement, jamais les masques.
             destination = ROOT / "data" / Path(*p.parts)
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(raw)
+            # Le masque sert uniquement de supervision auxiliaire (entrainement_lora.py).
+            masque = p.with_suffix(".png")
+            if str(p.with_suffix("")) in masks:
+                destination.with_suffix(".png").write_bytes(z.read(str(masque)))
             rows.append({
                 "fichier": str(p), "classe_origine": origine, "classe": MAP[origine],
                 "exp": int(match[1]), "num": int(match[2]), "largeur": w, "hauteur": h,

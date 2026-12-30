@@ -1,60 +1,71 @@
 {
   "framework": "TensorFlow / Keras",
   "tensorflow_version": "2.21.0",
-  "architecture": "MobileNetV2",
-  "variante": "tête gelée",
+  "architecture": "MobileNetV2 + LoRA",
+  "variante": "backbone ImageNet gelé, tête à deux échelles, LoRA rang 16 (fusionné)",
   "classes": [
     "normal",
     "defaut_superficiel",
     "defaut_critique"
   ],
   "taille_entree": [
-    160,
-    160,
+    320,
+    320,
     3
   ],
-  "normalisation": "RGB, orientation EXIF, bilinéaire 160x160, division par 255 ; MobileNetV2 convertit ensuite vers [-1,1] dans le modèle.",
+  "normalisation": "RGB, orientation EXIF, bilinéaire 320x320, division par 255 ; MobileNetV2 convertit ensuite vers [-1,1] dans le modèle.",
   "selection": "macro-F1 sur la validation uniquement",
   "seed": 42,
+  "config": {
+    "taille": 320,
+    "lot": 16,
+    "ep_tete": 4,
+    "ep_lora": 16,
+    "lora": 16,
+    "finetune": 0,
+    "poids_masque": 1.0,
+    "seed": 42,
+    "variante": "lora"
+  },
   "metriques": {
-    "accuracy": 0.6354679802955665,
-    "macro_f1": 0.4737350097514419,
-    "rappel_defaut_critique": 0.48717948717948717,
+    "accuracy": 0.7931034482758621,
+    "macro_f1": 0.6611545756282599,
+    "rappel_defaut_critique": 0.5897435897435898,
     "par_classe": {
       "normal": {
-        "precision": 0.7910447761194029,
-        "recall": 0.7412587412587412,
-        "f1-score": 0.7653429602888087,
+        "precision": 0.8136645962732919,
+        "recall": 0.916083916083916,
+        "f1-score": 0.8618421052631579,
         "support": 143.0
       },
       "defaut_superficiel": {
-        "precision": 0.5,
-        "recall": 0.19047619047619047,
-        "f1-score": 0.27586206896551724,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.5,
         "support": 21.0
       },
       "defaut_critique": {
-        "precision": 0.3114754098360656,
-        "recall": 0.48717948717948717,
-        "f1-score": 0.38,
+        "precision": 0.6571428571428571,
+        "recall": 0.5897435897435898,
+        "f1-score": 0.6216216216216216,
         "support": 39.0
       }
     },
     "matrice_confusion": [
       [
-        106,
-        2,
-        35
+        131,
+        0,
+        12
       ],
       [
-        10,
-        4,
-        7
+        14,
+        7,
+        0
       ],
       [
-        18,
-        2,
-        19
+        16,
+        0,
+        23
       ]
     ]
   },
@@ -64,20 +75,67 @@
       "variante": "depuis zéro",
       "selectionne": false,
       "val_accuracy": 0.515,
-      "val_macro_f1": 0.4649843137901289,
-      "test_accuracy": 0.4088669950738916,
-      "test_macro_f1": 0.3396306670816474,
-      "test_rappel_defaut_critique": 0.28205128205128205
+      "val_macro_f1": 0.464984313790129,
+      "test_accuracy": 0.408866995073892,
+      "test_macro_f1": 0.339630667081647,
+      "test_rappel_defaut_critique": 0.282051282051282
     },
     {
       "modele": "MobileNetV2",
       "variante": "tête gelée",
-      "selectionne": true,
+      "selectionne": false,
       "val_accuracy": 0.75,
-      "val_macro_f1": 0.5988506977906272,
-      "test_accuracy": 0.6354679802955665,
-      "test_macro_f1": 0.4737350097514419,
-      "test_rappel_defaut_critique": 0.48717948717948717
+      "val_macro_f1": 0.598850697790627,
+      "test_accuracy": 0.635467980295566,
+      "test_macro_f1": 0.473735009751442,
+      "test_rappel_defaut_critique": 0.487179487179487
+    },
+    {
+      "modele": "MobileNetV2 + LoRA",
+      "variante": "tête + LoRA rang 16",
+      "selectionne": true,
+      "val_accuracy": 0.88,
+      "val_macro_f1": 0.833525409031377,
+      "test_accuracy": 0.793103448275862,
+      "test_macro_f1": 0.66115457562826,
+      "test_rappel_defaut_critique": 0.58974358974359
+    }
+  ],
+  "essais_validation": [
+    {
+      "essai": "lora",
+      "seed": 42,
+      "accuracy": 0.88,
+      "macro_f1": 0.833525409031377,
+      "rappel_defaut_critique": 0.7948717948717948
+    },
+    {
+      "essai": "lora_sans_masque",
+      "seed": 42,
+      "accuracy": 0.855,
+      "macro_f1": 0.8106307416864782,
+      "rappel_defaut_critique": 0.7948717948717948
+    },
+    {
+      "essai": "lora_finetune",
+      "seed": 42,
+      "accuracy": 0.85,
+      "macro_f1": 0.7817183373481402,
+      "rappel_defaut_critique": 0.717948717948718
+    },
+    {
+      "essai": "finetune_seul",
+      "seed": 42,
+      "accuracy": 0.84,
+      "macro_f1": 0.7624022549554464,
+      "rappel_defaut_critique": 0.7435897435897436
+    },
+    {
+      "essai": "lora_s7",
+      "seed": 7,
+      "accuracy": 0.83,
+      "macro_f1": 0.73615586469679,
+      "rappel_defaut_critique": 0.7435897435897436
     }
   ],
   "verification_rechargement": true,
