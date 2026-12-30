@@ -66,7 +66,7 @@ La première analyse ou consultation des informations peut attendre le chargemen
 
 Si vous utilisez Streamlit Community Cloud, choisissez la branche `main`, le fichier `interface/main.py` et Python 3.12. Le `requirements.txt` à la racine installe les dépendances de l'inférence, dont TensorFlow CPU sur Linux. Il n'est pas nécessaire de déployer une deuxième application : Uvicorn écoute sur `127.0.0.1` et choisit un port libre dans le même environnement, mais dans un processus séparé (8000 reste le port du lancement manuel). Après un commit modifiant les dépendances, attendre la reconstruction de l'application ; en cas d'échec, consulter les logs de l'application. La mémoire et l'historique SQLite d'un hébergement temporaire ne sont pas garantis d'être conservés après redémarrage. Ne pas l'utiliser pour des images industrielles confidentielles.
 
-Vérification du 27/12/2026 : les 9 tests de l'API et les 6 tests du gestionnaire de démarrage ont réussi. Le lancement automatique a été vérifié en HTTP réel sur un port libre, y compris l'inférence (exemple_2.jpg : défaut critique, confiance 61,10 %), les routes de modèle, l'historique, le CSV et le retour utilisateur. Les quatre pages Streamlit ont été exécutées avec AppTest et le serveur lancé automatiquement : les pages Résultats et Informations sur le modèle répondent sans erreur. Le redéploiement sur Streamlit Community Cloud reste à vérifier après publication du commit.
+Vérification du 27/12/2026 (ancien modèle) : les 9 tests de l'API et les 6 tests du gestionnaire de démarrage ont réussi. Le lancement automatique a été vérifié en HTTP réel sur un port libre, y compris l'inférence (exemple_2.jpg : défaut critique, confiance 61,10 %), les routes de modèle, l'historique, le CSV et le retour utilisateur. Les quatre pages Streamlit ont été exécutées avec AppTest et le serveur lancé automatiquement : les pages Résultats et Informations sur le modèle répondent sans erreur. Le redéploiement sur Streamlit Community Cloud reste à vérifier après publication du commit.
 
 **Compatibilité Python 3.14 sur Streamlit Cloud :** si l'application a déjà été créée avec Python 3.14, le `requirements.txt` à la racine sélectionne TensorFlow 2.22.1 (version CPU sur Linux x86-64), qui publie des roues CPython 3.14. Pour Python 3.12/3.13, TensorFlow 2.21.0 est conservé. Les poids Keras et les métriques calculées lors de l'entraînement restent inchangés ; l'inférence sur Python 3.14 doit être vérifiée après le redéploiement. La configuration Python 3.12 reste recommandée pour reproduire exactement l'environnement d'entraînement.
 
@@ -76,7 +76,7 @@ Source officielle : https://github.com/abin24/Magnetic-tile-defect-datasets.
 Copie Kaggle : https://www.kaggle.com/datasets/alex000kim/magnetic-tile-surface-defects  
 Référence : *Surface Defect Saliency of Magnetic Tile*, IEEE CASE 2018, DOI 10.1109/COASE.2018.8560423.
 
-Télécharger archive.zip depuis Kaggle. Il contient 1 344 JPG et 1 344 masques PNG. Seuls les JPG sont utilisés.
+Télécharger archive.zip depuis Kaggle. Il contient 1 344 JPG et 1 344 masques PNG. Les masques servent seulement à l'entraînement du modèle LoRA.
 
     python notebooks/analyse_donnees.py /chemin/vers/archive.zip
 
@@ -86,11 +86,41 @@ Regroupement pédagogique : Free → normal ; Uneven, Fray → defaut_superficie
 
 Les noms expX_num_Y et la similarité des vues suggèrent des acquisitions répétées. Le script regroupe par proximité des numéros (écart ≤300, ou suite d'expériences), fusionne les doublons d'octets/pixels et les paires intergroupes très proches (corrélation et empreintes perceptuelles). Il obtient 177 groupes conservateurs : l'identité physique n'est pas documentée. Le split groupé stratifié, seed 42, comporte 941 train / 200 validation / 203 test. Aucun groupe identifié ne se retrouve dans deux splits. Les deux modèles utilisent exactement ce manifeste.
 
+### Modèle livré : MobileNetV2 + LoRA
+
+Le premier modèle (tête gelée, 160 × 160) plafonnait à 63,55 % d'accuracy. Un défaut critique médian ne couvre que 0,2 à 0,4 % de la tuile, soit environ 7 × 7 pixels à cette taille : il disparaissait dans le réseau. Le réentraînement (`notebooks/entrainement_lora.py`) apporte :
+
+- transfer learning : poids ImageNet de MobileNetV2 gelés, nouvelle tête à deux échelles (pas 16 et 32), moyenne et maximum ;
+- LoRA de rang 16 sur les 23 convolutions 1 × 1 des blocs 6 à 16 et la sortie, fusionné dans les poids à la sauvegarde ;
+- entrée 320 × 320, augmentation géométrique et photométrique, poids moyennés (EMA) ;
+- masques de défaut du dataset en supervision auxiliaire, **sur le train uniquement** ; l'inférence n'utilise que l'image.
+
+Même split et même test de 203 images que les anciens modèles :
+
+| Modèle | Accuracy test | Macro-F1 test | Rappel critique test |
+|---|---|---|---|
+| CNN depuis zéro | 40,89 % | 33,96 % | 28,21 % |
+| MobileNetV2, tête gelée | 63,55 % | 47,37 % | 48,72 % |
+| **MobileNetV2 + LoRA** | **79,31 %** | **66,12 %** | **58,97 %** |
+
+Le choix a été fait sur le macro-F1 de validation (`results/essais_validation.csv`), puis seul l'essai retenu a été évalué sur le test. À lire avec prudence : 16 défauts critiques sur 39 et 14 défauts superficiels sur 21 sont encore classés normaux. La même configuration avec une autre graine passe de 83,4 % à 73,6 % de macro-F1 en validation : les écarts entre variantes LoRA ne sont donc pas concluants, contrairement au gain sur l'ancien modèle.
+
+Reproduire (les JPG et les masques PNG de l'archive doivent être dans data/ ; un essai LoRA demande environ 7 Go de mémoire) :
+
+    python notebooks/entrainement_lora.py essai lora --variante lora
+    python notebooks/entrainement_lora.py final lora
+
+Variantes : `tete`, `lora`, `lora_finetune`, `lora_sans_masque`, `finetune_seul`. L'action `final` refuse un essai qui n'est pas le meilleur en validation. Sur CPU, le résultat peut varier légèrement d'une exécution à l'autre.
+
+### Anciens modèles de référence
+
 **Entraîner** (CPU possible, poids ImageNet téléchargés/cachés par Keras) :
 
     python notebooks/entrainement.py
 
-Le notebook notebooks/entrainement_evaluation.ipynb contient les cellules d'analyse, entraînement et évaluation. Le script utilise backend/preprocessing.py : orientation EXIF, RGB, taille 160 × 160, division par 255. MobileNetV2 applique ensuite une normalisation [-1,1] dans son graphe.
+Attention : ce script remplace models/best_model.keras par l'ancien modèle 160 × 160.
+
+Le notebook notebooks/entrainement_evaluation.ipynb contient les cellules d'analyse, entraînement et évaluation. Le script utilise backend/preprocessing.py : orientation EXIF, RGB, taille 160 × 160, division par 255 (l'API lit la taille dans le modèle chargé : 320 × 320 pour le modèle livré). MobileNetV2 applique ensuite une normalisation [-1,1] dans son graphe.
 
 Après entraînement : results/comparison.csv, results/metriques.json, results/confusion_matrix.png, models/model_info.json et models/best_model.keras. Le choix repose exclusivement sur le macro-F1 de validation, puis les deux modèles sont évalués une dernière fois sur le test. Les poids des classes sont calculés uniquement sur le train.
 
@@ -132,7 +162,7 @@ Si l'erreur `Router.__init__() got an unexpected keyword argument 'on_startup'` 
 
 Elle doit afficher 0.46.2 et un chemin situé dans .venv. Sinon, recréer l'environnement sans `--system-site-packages`.
 
-Résultats obtenus le 26/12/2026 :
+Résultats obtenus le 26/12/2026 (ancien modèle) :
 
 - `python -m pytest` : 9 tests réussis, dont la vraie inférence, le Grad-CAM, SQLite, le CSV et les quatre codes d'erreur.
 - API démarrée sur 127.0.0.1:8000, modèle chargé (`/health` renvoie `etat: ok`) ; `/docs`, `/model-info`, `/predict`, `/history`, `/history.csv` et `/feedback/{id}` vérifiés en HTTP réel.

@@ -8,23 +8,23 @@
     {
       "fichier": "exemple_1.jpg",
       "classe": "normal",
-      "confiance": 0.4130394458770752,
-      "temps_inference_gradcam_ms": 1850.99,
+      "confiance": 0.8706824779510498,
+      "temps_inference_gradcam_ms": 1076.8,
       "probabilites": {
-        "normal": 0.4130394458770752,
-        "defaut_superficiel": 0.2053339034318924,
-        "defaut_critique": 0.381626695394516
+        "normal": 0.8706824779510498,
+        "defaut_superficiel": 0.020012466236948967,
+        "defaut_critique": 0.1093050017952919
       }
     },
     {
       "fichier": "exemple_2.jpg",
       "classe": "defaut_critique",
-      "confiance": 0.6109521389007568,
-      "temps_inference_gradcam_ms": 1115.17,
+      "confiance": 0.8966217041015625,
+      "temps_inference_gradcam_ms": 632.23,
       "probabilites": {
-        "normal": 0.34197551012039185,
-        "defaut_superficiel": 0.04707232117652893,
-        "defaut_critique": 0.6109521389007568
+        "normal": 0.08967402577400208,
+        "defaut_superficiel": 0.013704241253435612,
+        "defaut_critique": 0.8966217041015625
       }
     }
   ]
