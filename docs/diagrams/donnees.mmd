@@ -1,0 +1,12 @@
+flowchart LR
+    Z["Magnetic Tile Defect<br/>1 344 photos + masques"] --> C["6 catégories<br/>regroupées en 3 classes"] --> G["177 groupes<br/>de vues proches"]
+    G --> T["Entraînement<br/>941 images"]
+    G --> V["Validation<br/>200 images"]
+    G --> E["Test<br/>203 images"]
+    T --> M["Entraînement<br/>des modèles"] --> V2["Choix sur le macro-F1<br/>de validation"]
+    V --> V2 --> R["Évaluation finale<br/>du modèle retenu"]
+    E --> R
+    classDef d fill:#1E8449,color:#fff,stroke:none
+    classDef m fill:#C0392B,color:#fff,stroke:none
+    class T,V,E d
+    class R m

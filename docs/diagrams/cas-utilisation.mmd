@@ -1,0 +1,10 @@
+flowchart LR
+    O(["Opérateur qualité"]) --- A(["Déposer une photo"])
+    O --- B(["Lire la classe et la confiance"])
+    O --- C(["Voir la carte Grad-CAM"])
+    O --- D(["Signaler une erreur"])
+    R(["Responsable d'atelier"]) --- E(["Consulter l'historique"])
+    R --- F(["Exporter en CSV"])
+    R --- G(["Lire les performances du modèle"])
+    classDef acteur fill:#2C3E50,color:#fff,stroke:none
+    class O,R acteur

@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor O as Opérateur
+    participant S as Streamlit
+    participant A as FastAPI
+    participant K as Modèle Keras
+    participant D as SQLite
+    O->>S: Dépose une photo et lance l'analyse
+    S->>A: POST /predict
+    alt Fichier refusé
+        A-->>S: 400, 413 ou 415 avec un message
+        S-->>O: Explique le problème
+    else Fichier valide
+        A->>A: Orientation EXIF, RGB, 320 × 320, division par 255
+        A->>K: Image préparée
+        K-->>A: Probabilités et carte Grad-CAM
+        A->>D: Enregistre le résultat, sans l'image
+        A-->>S: Réponse JSON
+        S-->>O: Classe, confiance et carte
+        O->>S: Correcte ou incorrecte
+        S->>A: POST /feedback/{id}
+        A->>D: Enregistre le retour
+    end
