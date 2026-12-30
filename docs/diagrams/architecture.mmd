@@ -1,0 +1,13 @@
+flowchart TB
+    U(["Opérateur"]) -->|photo| S["Streamlit<br/>3 pages"]
+    S -->|"HTTP : photo"| F["FastAPI<br/>6 routes"]
+    F -->|"JSON : classe, confiance, carte"| S
+    F --> P["Prétraitement partagé"] --> M["MobileNetV2 + LoRA<br/>et Grad-CAM"]
+    F <--> D[("SQLite<br/>historique et retours")]
+    F --> C["Export CSV"]
+    classDef ui fill:#1E8449,color:#fff,stroke:none
+    classDef api fill:#1A5276,color:#fff,stroke:none
+    classDef ml fill:#C0392B,color:#fff,stroke:none
+    class S ui
+    class F,P api
+    class M ml

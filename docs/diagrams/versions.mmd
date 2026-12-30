@@ -1,0 +1,11 @@
+flowchart LR
+    V0["<b>Modèle initial</b><br/>CNN depuis zéro<br/>160 × 160<br/>40,89 %"]
+    V1["<b>Version 1</b><br/>MobileNetV2, tête gelée<br/>160 × 160<br/>63,55 %"]
+    V2["<b>Version 2</b><br/>MobileNetV2 + LoRA<br/>320 × 320<br/>79,31 %"]
+    V0 -->|transfert d'apprentissage| V1 -->|LoRA, deux échelles| V2
+    classDef a fill:#7F8C8D,color:#fff,stroke:none
+    classDef b fill:#1A5276,color:#fff,stroke:none
+    classDef c fill:#C0392B,color:#fff,stroke:none
+    class V0 a
+    class V1 b
+    class V2 c
