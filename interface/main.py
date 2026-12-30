@@ -19,11 +19,8 @@ st.set_page_config(page_title="TileInspect | ContrÃ´le industriel",page_icon="ðŸ
                    initial_sidebar_state="expanded")
 st.markdown("""
 <style>
-[data-testid="stAppViewContainer"] {background:#f4f7fa;}
-[data-testid="stSidebar"] {background:#e5edf4;}
-.block-container {max-width:1150px;padding-top:2rem;padding-bottom:3rem;}
-h1,h2,h3 {color:#12334a;}
-div[data-testid="stMetric"] {background:white;border:1px solid #dce5ec;border-radius:12px;padding:15px;}
+.block-container {max-width:1150px;padding-top:4.5rem;padding-bottom:3rem;}
+div[data-testid="stMetric"] {background:rgba(127,140,155,.10);border:1px solid rgba(127,140,155,.30);border-radius:12px;padding:15px;}
 [data-testid="stImage"] img {border-radius:8px;}
 .stButton button {font-weight:600;border-radius:8px;}
 </style>

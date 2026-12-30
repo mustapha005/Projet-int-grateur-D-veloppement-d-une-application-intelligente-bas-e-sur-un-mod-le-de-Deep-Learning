@@ -1,0 +1,11 @@
+# Thème clair fixe : sans lui, Streamlit suit le mode sombre du navigateur.
+[theme]
+base = "light"
+primaryColor = "#216E82"
+backgroundColor = "#F4F7FA"
+secondaryBackgroundColor = "#E5EDF4"
+textColor = "#12334A"
+
+[server]
+# Même limite que l’API (Mo).
+maxUploadSize = 10
