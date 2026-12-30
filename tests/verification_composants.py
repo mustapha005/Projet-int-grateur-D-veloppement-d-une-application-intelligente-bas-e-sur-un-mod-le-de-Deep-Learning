@@ -19,8 +19,8 @@ def main():
     outputs=[]
     for i in (1,2):
         file=ROOT/"samples"/f"exemple_{i}.jpg"
-        arr=charger_image(file)
-        assert arr.shape==(160,160,3) and arr.min()>=0 and arr.max()<=1
+        arr=charger_image(file,model.input_shape[1:3])
+        assert arr.shape==model.input_shape[1:] and arr.min()>=0 and arr.max()<=1
         start=time.perf_counter()
         probs,cam=prediction_gradcam(grad,arr)
         ms=round((time.perf_counter()-start)*1000,2)

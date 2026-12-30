@@ -273,6 +273,91 @@ def essai(nom, cfg):
           ("accuracy", "macro_f1", "rappel_defaut_critique", "matrice_confusion")}), flush=True)
 
 
+def livrer(nom):
+    """Évalue une seule fois l'essai retenu sur le test, puis remplace le modèle livré."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    # Le choix doit déjà être fait sur la validation, entre tous les essais enregistrés.
+    essais = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(CHECKPOINTS.glob("*.json"))]
+    essais.sort(key=lambda e: -e["validation"]["macro_f1"])
+    if essais[0]["nom"] != nom:
+        raise SystemExit(f"Le meilleur essai en validation est {essais[0]['nom']}, pas {nom}.")
+    retenu = essais[0]
+    cfg = retenu["config"]
+    model = keras.models.load_model(CHECKPOINTS / f"{nom}.keras", compile=False)
+    val = charger_split("validation", cfg["taille"])
+    ecart = float(np.abs(predire(model, val[0]) - np.load(CHECKPOINTS / f"{nom}_val.npy")).max())
+    if ecart > 1e-4:
+        raise SystemExit(f"Le modèle rechargé diffère du modèle entraîné (écart {ecart}).")
+    test = mesurer(predire(model, (t := charger_split("test", cfg["taille"]))[0]), t[1])
+
+    architecture = "MobileNetV2 + LoRA"
+    ablation = [{"essai": e["nom"], "seed": e["config"]["seed"], **{k: e["validation"][k] for k in
+                ("accuracy", "macro_f1", "rappel_defaut_critique")}} for e in essais]
+    pd.DataFrame(ablation).to_csv(RESULTS / "essais_validation.csv", index=False)
+    comparaison = pd.read_csv(RESULTS / "comparison.csv")
+    comparaison = comparaison[comparaison.modele != architecture].assign(selectionne=False)
+    v = retenu["validation"]
+    comparaison.loc[len(comparaison)] = {
+        "modele": architecture, "variante": f"tête + LoRA rang {cfg['lora']}", "selectionne": True,
+        "val_accuracy": v["accuracy"], "val_macro_f1": v["macro_f1"], "test_accuracy": test["accuracy"],
+        "test_macro_f1": test["macro_f1"], "test_rappel_defaut_critique": test["rappel_defaut_critique"]}
+    comparaison.to_csv(RESULTS / "comparison.csv", index=False)
+    lignes = json.loads(comparaison.to_json(orient="records", double_precision=15))
+    metriques = json.loads((RESULTS / "metriques.json").read_text(encoding="utf-8"))
+    metriques[architecture] = {"validation": v, "test": test, "variante": f"LoRA rang {cfg['lora']}"}
+    (RESULTS / "metriques.json").write_text(json.dumps(metriques, ensure_ascii=False, indent=2), encoding="utf-8")
+    pd.read_csv(CHECKPOINTS / f"{nom}_historique.csv").to_csv(RESULTS / "historique_lora.csv", index=False)
+
+    model.save(MODELS / "best_model.keras")
+    recharge = keras.models.load_model(MODELS / "best_model.keras", compile=False)
+    ecart = float(np.abs(predire(recharge, val[0][:8]) - predire(model, val[0][:8])).max())
+    ancien = json.loads((MODELS / "model_info.json").read_text(encoding="utf-8"))
+    c = cfg["taille"]
+    info = {"framework": "TensorFlow / Keras", "tensorflow_version": tf.__version__,
+            "architecture": architecture,
+            "variante": f"backbone ImageNet gelé, tête à deux échelles, LoRA rang {cfg['lora']} (fusionné)",
+            "classes": CLASSES, "taille_entree": [c, c, 3],
+            "normalisation": f"RGB, orientation EXIF, bilinéaire {c}x{c}, division par 255 ; "
+                             "MobileNetV2 convertit ensuite vers [-1,1] dans le modèle.",
+            "selection": "macro-F1 sur la validation uniquement", "seed": cfg["seed"], "config": cfg,
+            "metriques": test, "comparaison": lignes, "essais_validation": ablation,
+            "verification_rechargement": ecart < 1e-6, "ecart_max_rechargement": ecart,
+            "limites": ancien["limites"]}
+    (MODELS / "model_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    cm = np.array(test["matrice_confusion"])
+    noms = ["Normal", "Superficiel", "Critique"]
+    fig, ax = plt.subplots(figsize=(7.0, 5.8))
+    im = ax.imshow(cm, cmap="Blues")
+    ax.set(xticks=range(N), yticks=range(N), xticklabels=noms, yticklabels=noms, xlabel="Classe prédite",
+           ylabel="Classe réelle", title=f"Matrice de confusion — {architecture} (test)")
+    for i in range(N):
+        for j in range(N):
+            ax.text(j, i, str(cm[i, j]), ha="center", va="center", fontsize=14, fontweight="bold",
+                    color="white" if cm[i, j] > cm.max() / 2 else "#102b4e")
+    fig.colorbar(im, ax=ax, shrink=.8)
+    fig.tight_layout()
+    fig.savefig(RESULTS / "confusion_matrix.png", dpi=170)
+    plt.close(fig)
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    for i, r in enumerate(lignes):
+        vals = [r["test_accuracy"], r["test_macro_f1"], r["test_rappel_defaut_critique"]]
+        pos = np.arange(3) + (i - 1) * .27
+        ax.bar(pos, vals, width=.25, label=r["modele"], color=["#b8c4ce", "#6f93ad", "#12456b"][i % 3])
+        for a, b in zip(pos, vals):
+            ax.text(a, b + .015, f"{b:.1%}", ha="center", fontsize=9)
+    ax.set(xticks=range(3), xticklabels=["Accuracy", "Macro-F1", "Rappel critique"], ylim=(0, 1.12),
+           ylabel="Score", title="Évaluation finale — même jeu de test")
+    ax.legend(loc="upper left", ncols=3, frameon=False)
+    fig.tight_layout()
+    fig.savefig(RESULTS / "comparaison_modeles.png", dpi=170)
+    plt.close(fig)
+    print("TEST", json.dumps(test, ensure_ascii=False, indent=2), flush=True)
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("action", choices=["essai", "final"])
@@ -282,6 +367,9 @@ def main():
         a.add_argument(f"--{k}", type=type(v), default=None)
     args = a.parse_args()
     CHECKPOINTS.mkdir(parents=True, exist_ok=True)
+    if args.action == "final":
+        livrer(args.nom)
+        return
     cfg = {**DEFAUT, **VARIANTES[args.variante], "variante": args.variante}
     cfg.update({k: getattr(args, k) for k in DEFAUT if getattr(args, k) is not None})
     essai(args.nom, cfg)

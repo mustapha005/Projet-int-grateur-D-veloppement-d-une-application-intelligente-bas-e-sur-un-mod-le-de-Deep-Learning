@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 CLASSES = ["normal", "defaut_superficiel", "defaut_critique"]
-INPUT_SIZE = (160, 160)  # largeur, hauteur
+INPUT_SIZE = (160, 160)  # taille par défaut ; l'API utilise celle du modèle chargé
 MAX_BYTES = 10 * 1024 * 1024
 FORMATS = {"JPEG", "PNG", "WEBP", "BMP"}
 
