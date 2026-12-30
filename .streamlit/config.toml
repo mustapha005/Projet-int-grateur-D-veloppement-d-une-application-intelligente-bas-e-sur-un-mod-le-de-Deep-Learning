@@ -1,10 +1,10 @@
-# Identité visuelle TileInspect — thème clair.
+# TileInspect — thème bureautique d'inspection.
 [theme]
 base = "light"
-primaryColor = "#087F78"
-backgroundColor = "#F3F6FA"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#14263C"
+primaryColor = "#0D4B80"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7FA"
+textColor = "#233142"
 font = "sans serif"
 
 [server]

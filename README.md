@@ -174,6 +174,7 @@ Les captures de la démonstration restent à prendre par l'équipe pour le rappo
 
 ## Interface Streamlit — design actualisé
 
-L'interface TileInspect propose une vue d'ensemble, un espace d'analyse, les résultats et les performances du modèle. La palette distingue les états normal, superficiel et critique. L'espace Analyse permet également d'utiliser les images fournies dans samples/ sans les téléverser manuellement. Les endpoints FastAPI, le modèle, Grad-CAM, l'historique et le retour opérateur sont inchangés. Les styles se trouvent dans interface/assets/dashboard.css.
+L'interface TileInspect présente un poste d'inspection compact : une navigation horizontale, une colonne pour la source de l'image, le diagnostic et le retour opérateur, ainsi qu'un comparateur original / Grad-CAM. Les pages Historique et Modèle complètent l'inspection. Les images de samples/ peuvent servir à la démonstration. Le curseur Grad-CAM ajuste uniquement l'intensité de la superposition affichée. Les endpoints FastAPI, le modèle, Grad-CAM, l'historique et le retour opérateur sont inchangés. Les styles se trouvent dans interface/assets/dashboard.css.
 
 Lancement : python -m streamlit run interface/main.py
+
