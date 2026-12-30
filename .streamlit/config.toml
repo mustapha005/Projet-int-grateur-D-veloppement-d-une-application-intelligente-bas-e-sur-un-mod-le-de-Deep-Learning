@@ -1,11 +1,11 @@
-# Thème clair fixe : sans lui, Streamlit suit le mode sombre du navigateur.
+# Identité visuelle TileInspect — thème clair.
 [theme]
 base = "light"
-primaryColor = "#216E82"
-backgroundColor = "#F4F7FA"
-secondaryBackgroundColor = "#E5EDF4"
-textColor = "#12334A"
+primaryColor = "#087F78"
+backgroundColor = "#F3F6FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14263C"
+font = "sans serif"
 
 [server]
-# Même limite que l’API (Mo).
 maxUploadSize = 10

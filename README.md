@@ -171,3 +171,9 @@ Résultats obtenus le 26/12/2026 (ancien modèle) :
 - Les probabilités renvoyées par l'API sont identiques à celles du modèle appelé directement (exemple_1 normal 0,4130 ; exemple_2 defaut_critique 0,6110).
 
 Les captures de la démonstration restent à prendre par l'équipe pour le rapport.
+
+## Interface Streamlit — design actualisé
+
+L'interface TileInspect propose une vue d'ensemble, un espace d'analyse, les résultats et les performances du modèle. La palette distingue les états normal, superficiel et critique. L'espace Analyse permet également d'utiliser les images fournies dans samples/ sans les téléverser manuellement. Les endpoints FastAPI, le modèle, Grad-CAM, l'historique et le retour opérateur sont inchangés. Les styles se trouvent dans interface/assets/dashboard.css.
+
+Lancement : python -m streamlit run interface/main.py
